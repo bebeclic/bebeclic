@@ -555,7 +555,7 @@ function afficherMots(messages){
   if(!messages.length){section.style.display="none";return;}
   section.style.display="";
   const melanges=[...messages].sort(()=>Math.random()-.5);
-  const echap=s=>s.replace(/[&<>"]/g,c=>({"&":"&","<":"<",">":">",'"':"""}[c]));
+  const echap=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&"+"amp;","<":"&"+"lt;",">":"&"+"gt;",'"':"&"+"quot;"}[c]));
   $("mots").innerHTML = melanges.map((t,i)=>`
     <div class="mot ${i===0?"actif":""}">
       <div class="etoiles">★★★★★</div>
