@@ -326,7 +326,7 @@ const CONFIG = {
    COUCHE 2 — RÉCUPÉRATION DES DONNÉES (Google Sheets, export CSV)
    ========================================================= */
 async function chargerDonnees(){
-  const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/export?format=csv&gid=0&t=${Date.now()}`;
+  const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTKjME3Y814E4sGqf9PZ-2Cec7XKFKr-CLFND5r4lFmOCFNzIKfs1wO15AbixbnqQwlD8Uxd_r9knQr/pub?gid=1441144845&single=true&output=csv&t=" + Date.now();
   const reponse = await fetch(url);
   if(!reponse.ok) throw new Error("Feuille inaccessible");
   return analyserCSV(await reponse.text());
