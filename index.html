@@ -435,18 +435,22 @@ const cleJour = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
    COUCHE 4 — CALCUL DES STATISTIQUES
    ========================================================= */
 function calculerStats(lignes){
-  // Colonnes de votre formulaire :
-  // "Quel sera le sexe du bébé ?" / "A quel date va-t-il/elle naitre ?" /
-  // "A quelle heure..." / "Quel sera le poids..." / "Quelle sera la taille..."
+  // Sécurité : on limite le nombre de lignes lues et la taille de chaque texte
+  lignes = lignes.slice(0, 2000).map(l=>{
+    const o={};
+    Object.keys(l).forEach(k=>o[k]=String(l[k]).slice(0,500));
+    return o;
+  });
+
+  // Colonnes de votre formulaire
   const cSexe   = trouverColonne(lignes,["sexe"]);
   const cDate   = trouverColonne(lignes,["date"]);
   const cHeure  = trouverColonne(lignes,["heure"]);
   const cPoids  = trouverColonne(lignes,["poids"]);
   const cTaille = trouverColonne(lignes,["taille"]);
-  // Optionnel : si une question "message / mot" est ajoutée un jour au formulaire
   const cMsg    = trouverColonne(lignes,["message","mot pour","commentaire"]);
 
-  // Sécurité : on limite le nombre de lignes lues et la taille de chaque texte   lignes = lignes.slice(0, 2000).map(l=>{     const o={};     Object.keys(l).forEach(k=>o[k]=String(l[k]).slice(0,500));     return o;   });    const S = {participants:lignes.length};
+  const S = {participants:lignes.length};
 
   // --- Fille / Garçon
   let f=0,g=0;
