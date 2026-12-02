@@ -233,7 +233,7 @@ footer{text-align:center;padding:24px;color:var(--gris);font-size:.85rem}
       <div class="compte-bloc"><strong id="cd-h">--</strong><span>Heures</span></div>
       <div class="compte-bloc"><strong id="cd-m">--</strong><span>Minutes</span></div>
     </div>
-    <p class="compte-legende">avant la date prévue : 26 mars 2027</p>
+    <p class="compte-legende">avant la date de terme prévue : 26 mars 2027</p>
   </div>
 </header>
 
@@ -252,7 +252,11 @@ footer{text-align:center;padding:24px;color:var(--gris);font-size:.85rem}
 <!-- ======================= TENDANCE ======================= -->
 <section class="reveal">
   <h2 class="titre-section">La tendance actuelle des pronostics</h2>
-  <p class="sous-titre-section">Fille ou garçon ? La famille a parlé…</p>
+  <p class="sous-titre-section">Alors, fille ou garçon ?</p>
+  <div class="grille deux" style="margin-bottom:24px">
+    <div class="carte"><div class="icone">👥</div><div class="valeur" id="st-participants">–</div><div class="etiquette">participants</div></div>
+    <div class="carte"><div class="icone">📅</div><div class="valeur" id="st-date">–</div><div class="etiquette">date la plus pronostiquée</div><div class="detail" id="st-date-votes"></div></div>
+  </div>
   <div class="tendance">
     <div class="duel">
       <div class="camp fille"><div class="emoji">👧</div><div class="pct" id="pct-fille">0%</div><div class="nb" id="nb-fille">Fille</div></div>
