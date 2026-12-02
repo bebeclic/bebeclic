@@ -460,7 +460,7 @@ function calculerStats(lignes){
   // --- Dates
   const compteur={}, datesLues=[];
   if(cDate) lignes.forEach(l=>{
-    const d=lireDate(l[cDate]); if(!d) return;
+    const d=lireDate(l[cDate]);     // On ignore les dates absurdes (hors 2026-2028)     if(!d || isNaN(d) || d.getFullYear()<2026 || d.getFullYear()>2028) return;
     datesLues.push(d);
     const k=cleJour(d);
     compteur[k]=compteur[k]||{date:d,votes:0};
