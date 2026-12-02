@@ -446,7 +446,7 @@ function calculerStats(lignes){
   // Optionnel : si une question "message / mot" est ajoutée un jour au formulaire
   const cMsg    = trouverColonne(lignes,["message","mot pour","commentaire"]);
 
-  const S = {participants:lignes.length};
+  // Sécurité : on limite le nombre de lignes lues et la taille de chaque texte   lignes = lignes.slice(0, 2000).map(l=>{     const o={};     Object.keys(l).forEach(k=>o[k]=String(l[k]).slice(0,500));     return o;   });    const S = {participants:lignes.length};
 
   // --- Fille / Garçon
   let f=0,g=0;
