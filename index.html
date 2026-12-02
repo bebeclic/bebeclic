@@ -269,8 +269,7 @@ footer{text-align:center;padding:24px;color:var(--gris);font-size:.85rem}
 
 <!-- ======================= DATES FAVORITES ======================= -->
 <section class="reveal">
-  <h2 class="titre-section">Les dates favorites</h2>
-  <p class="sous-titre-section">Les 5 dates qui font le plus rêver</p>
+  <h2 class="titre-section">Top 3 des dates pronostiquées pour la naissance</h2>
   <ol class="liste-dates" id="liste-dates"></ol>
 </section>
 
@@ -475,7 +474,7 @@ function calculerStats(lignes){
     compteur[k]=compteur[k]||{date:d,votes:0};
     compteur[k].votes++;
   });
-  S.topDates=Object.values(compteur).sort((a,b)=>b.votes-a.votes||a.date-b.date).slice(0,5);
+  S.topDates=Object.values(compteur).sort((a,b)=>b.votes-a.votes||a.date-b.date).slice(0,3);
   if(datesLues.length){
     S.dateMoyenne=new Date(datesLues.reduce((s,d)=>s+d.getTime(),0)/datesLues.length);
   }
